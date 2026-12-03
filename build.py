@@ -12,7 +12,7 @@ from docx.shared import Pt, RGBColor, Cm
 import content as C
 
 HERE = Path(__file__).parent
-DOCX_NAME = "Moghees Siddique - Roles and Responsibilities (October 2026).docx"
+DOCX_NAME = "Moghees Siddique - Roles and Responsibilities (December 2026).docx"
 e = html.escape
 
 CSS = """
@@ -269,7 +269,7 @@ def build_html():
   </div>
 </header>
 <main>
-  <div class="cc"><p><b>Want to open the dashboards?</b> Every one is linked from your Command Center.</p><a class="btn" href="{C.COMMAND_CENTER}" target="_blank" rel="noopener">Open Command Center</a></div>
+  <div class="cc"><p><b>Want to open the dashboards?</b> Every one is linked from the Command Center.</p><a class="btn" href="{C.COMMAND_CENTER}" target="_blank" rel="noopener">Open Command Center</a></div>
   <div class="stats">{stats}</div>
   <nav class="toc" aria-label="On this page"><h2>On this page</h2><p class="hint">Click a section to jump straight to it.</p><ol>{toc}</ol></nav>
   {parts}
