@@ -58,7 +58,7 @@ SECTIONS = [
                  "the client gets their welcome email, and the Master Tracker and ChartMogul are updated, all by my Coach Allocation system "
                  "(which replaced the old Zaps and ActiveCampaign automation)."),
                 ("End of day", "At 11:55pm the Daily Stats bot posts the end-of-day sales report: what was sold, by whom, for how much."),
-                ("From then on, the systems look after them", "They appear in their coach's My Clients list with live payment status. Milestones flag "
+                ("From then on, the systems look after them", "They appear in their coach's My Clients (Coaches) list with live payment status. Milestones flag "
                  "them at 3 and 5 months. A failed payment alerts the team straight away. If they're due to cancel, the coach sees a warning. "
                  "They join the Active Clients audience in Klaviyo (and drop out if they cancel), and at 12 months their anniversary gift order is created automatically. "
                  "Their history feeds the retention reports and the weekly and monthly client tallies."),
@@ -174,7 +174,7 @@ SECTIONS = [
                      "what": "The coaching team's daily portal: request forms, the submissions inbox, six retention reports, weekly and monthly client tallies, client links and tools, backups and a weekly audit.",
                      "who": "All coaches, head coaches, George", "when": "Live; tallies Sunday and the 1st",
                      "stop": "Coaches can't submit requests. Every submission is also backed up in Google Sheets."},
-                    {"name": "My Clients", "where": "", "slack": "", "url": "https://myclients.physiqueacademy.com", "status": "Live",
+                    {"name": "My Clients (Coaches)", "where": "", "slack": "", "url": "https://myclients.physiqueacademy.com", "status": "Live",
                      "what": "Each coach's live client list with payment status, including a flag on clients due to cancel.",
                      "who": "Coaches, head coaches", "when": "Live", "stop": "Coaches lose sight of payment status."},
                     {"name": "Client Milestones", "where": "", "slack": "Milestone alerts", "url": "", "status": "Live",
