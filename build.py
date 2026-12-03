@@ -265,8 +265,16 @@ def build_html():
         f'<button class="pop-x" type="button" aria-label="Close">&times;</button></div>'
         f'<ul>{"".join(f"<li>{x}</li>" for x in stat_items(src, html_out=True))}</ul></dialog>'
         for i, (a, t, src) in enumerate(C.STATS))
+    cc = (f'<div class="cc"><p><b>Want to open the dashboards?</b> Every one is linked from the Command Center.</p>'
+          f'<a class="btn" href="{C.COMMAND_CENTER}" target="_blank" rel="noopener">Open Command Center</a></div>')
+
+    def sec_body(s):
+        if s["id"] == "systems":
+            return h_blocks(s["blocks"][:1]) + cc + h_blocks(s["blocks"][1:])
+        return h_blocks(s["blocks"])
+
     parts = "".join(
-        f'<section class="part" id="{s["id"]}"><div class="eyebrow">{e(s["eyebrow"])}</div><h2>{e(s["title"])}</h2>{h_blocks(s["blocks"])}</section>'
+        f'<section class="part" id="{s["id"]}"><div class="eyebrow">{e(s["eyebrow"])}</div><h2>{e(s["title"])}</h2>{sec_body(s)}</section>'
         for s in C.SECTIONS)
     page = f"""<!doctype html>
 <html lang="en">
@@ -285,11 +293,9 @@ def build_html():
   <div class="top-in">
     <img class="logo" src="pa-logo-white.png" alt="Physique Academy" width="120" height="72">
     <h1><span class="hl">{e(C.TITLE)}:</span> {e(C.SUBTITLE[0].lower() + C.SUBTITLE[1:])}</h1>
-    <div class="sub">{e(C.UPDATED)}</div>
   </div>
 </header>
 <main>
-  <div class="cc"><p><b>Want to open the dashboards?</b> Every one is linked from the Command Center.</p><a class="btn" href="{C.COMMAND_CENTER}" target="_blank" rel="noopener">Open Command Center</a></div>
   <div class="stats">{stats}</div>
   <nav class="toc" aria-label="On this page"><h2>On this page</h2><p class="hint">Click a section to jump straight to it.</p><ol>{toc}</ol></nav>
   {parts}

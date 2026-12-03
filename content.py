@@ -260,6 +260,9 @@ SECTIONS = [
                 ("Ad tracking", "Meta Conversions API via Stape and Google Tag Manager, and HYROS (set up from scratch), so we can see which ads and channels produce sales."),
                 ("Source tracking", "Making sure every booking and sale traces back to where it came from, including each coach's own bio link."),
                 ("Lead qualification", "Workflows that keep ineligible applicants off the sales calendar."),
+                ("Setting up new sales and lead gen reps", "When a new salesperson or setter joins, I get them set up across every system: their GoHighLevel login, "
+                 "calendars and calling number, the Slack channels, Fathom, and adding them to the booking bot, daily reports, Lead Tracker, Sales Dashboard "
+                 "and Commission Tracker so their calls and sales are tracked and credited to them from day one."),
                 ("Free guide funnels", "The Lean Bulk and No BS Fat Loss guide pages, sign-up forms, Klaviyo emails and the phone-friendly reader."),
                 ("Instagram DM automations (ManyChat)", "The ManyChat automations that turn Instagram comments and story replies into leads: keyword triggers (such as ready, lean bulk, blueprint, fat loss) "
                  "that DM the right guide or booking link, with voice-note follow-ups. I set up and run the georgearmstrong.x account as the go-between that does the DMing, "
@@ -355,15 +358,9 @@ SECTIONS = [
     {
         "id": "next", "eyebrow": "Section 15", "title": "In progress and coming up",
         "blocks": [
-            ("h3", "In progress now"),
             ("bullets", [
                 ("Moving clients off UK Stripe", "We're phasing out the UK Stripe account, so I'm moving its clients over to the US account. Each move is lined up with "
                  "the client's next payment date so nobody is charged twice or loses any time they've paid for, and their history in ChartMogul is kept."),
-                ("US call coverage", "Covering the 2pm to 7pm US Eastern gap and setting Patrick's hours (George's call)."),
-                ("US phone number", "A US number in GoHighLevel for the sales team's US calls."),
-            ]),
-            ("h3", "Planned"),
-            ("bullets", [
                 ("Coach invoice system", "Coaches build their monthly invoice in Coach Hub from their client list, choosing which clients to include, "
                  "add expense claims with receipts, and submit it for approval. Approved invoices go into one queue and download as a PDF. Being built now."),
                 ("Owner's overview", "Adding live numbers (sales, bookings, client numbers, at-risk clients) to the Command Center."),
