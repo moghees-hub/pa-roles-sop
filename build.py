@@ -300,7 +300,6 @@ def build_html():
   <nav class="toc" aria-label="On this page"><h2>On this page</h2><p class="hint">Click a section to jump straight to it.</p><ol>{toc}</ol></nav>
   {parts}
   {pops}
-  <footer>{e(C.TITLE)} &middot; {e(C.UPDATED)}. No passwords or keys are kept on this page.</footer>
 </main>
 {SCRIPT}
 </body>
