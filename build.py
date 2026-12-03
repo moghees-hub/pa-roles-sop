@@ -138,6 +138,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
   tr:last-child { border-bottom: 0; }
   td { padding: 2px 0; border: 0; white-space: normal !important; }
   td:not(:first-child) { color: var(--muted); }
+  td:nth-child(3)::before { content: "Goes to: "; font-weight: 600; color: var(--fg); }
   .card dl { grid-template-columns: 1fr; gap: 0; }
   .card dd { margin-bottom: 6px; }
 }

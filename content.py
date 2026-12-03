@@ -243,7 +243,7 @@ SECTIONS = [
                 ("Coach requests", "Plan changes, pauses, refunds and transfers from Coach Hub are routed to the right person, logged and followed through."),
                 ("Disputes", "I run the Disputes dashboard, pull together evidence and transaction records, and track deadlines. The response itself is submitted in Stripe by whoever handles it."),
                 ("Payment links and plan changes", "Payment links for subscriptions and one-off payments in the right account and currency; free months, plan changes and paid-in-full roll-overs."),
-                ("Moving clients between accounts", "Moving clients from UK to US Stripe (for example US-based clients) without double-charging them or losing them from ChartMogul."),
+                ("Moving clients between accounts", "Moving clients from UK to US Stripe as the UK account is phased out, without double-charging them or losing them from ChartMogul."),
                 ("Billing audits", "Cross-checking subscriptions across the three accounts, including scheduled future charges that don't show in normal views."),
                 ("Subscription site", "billing.physiqueacademy.com, where clients sign up and manage their subscriptions."),
                 ("Documents", "The cancellation guide, billing agreements and terms and conditions, in PA branding."),
@@ -285,7 +285,7 @@ SECTIONS = [
                 ("Daily and weekly reports", "Everything in Section 2, checked to make sure it went out correctly."),
                 ("Retention", "Retention, client-stay and per-coach reports for the coaching team."),
                 ("Reconciliation", "Keeping Stripe, GoHighLevel and the Sales Report in line so the numbers agree."),
-                ("Reports on request", "Recent examples: the AI vs Lead Gen report, the US call coverage report (when prospects book versus when someone is free to take the call), "
+                ("Reports on request", "Recent examples: the US call coverage report (when prospects book versus when someone is free to take the call), "
                  "and member lifetime value and length of stay by tier."),
                 ("Spotting problems", "For example noticing in November 2026 that Instagram and Facebook enquiries had stopped reaching GoHighLevel, and tracing it to a dropped Meta connection."),
             ]),
@@ -299,7 +299,7 @@ SECTIONS = [
                 ("Search", "Google Search Console and SEO basics so the site stays visible."),
                 ("Security", "Security hardening across every system (June 2026): logins, secrets, limits and headers."),
                 ("Railway security incident", "In October 2026 our hosting provider had a breach that exposed the keys our systems use. I checked every account for misuse "
-                 "(none found) and have been replacing the keys across all 28 systems, starting with Stripe and the AI keys."),
+                 "(none found) and replaced the keys across all 28 systems."),
                 ("Email accounts", "Setting up and managing all Physique Academy email accounts."),
                 ("Domains", "Our domains and DNS, and the subdomains every dashboard lives on."),
             ]),
@@ -328,7 +328,6 @@ SECTIONS = [
                 ("New clothing range", "Preparing the 2026 range for launch: 18 styles, 90 sizes, 1,768 units, set up with the warehouse and in Shopify."),
                 ("Anniversary gifts", "The 12-month gift order is now created automatically; I check each one and apply postage."),
                 ("Shopify", "Products, stock, shipping rates and checkout."),
-                ("Design", "Print designs and mock-ups for new items."),
             ]),
         ],
     },
@@ -358,8 +357,8 @@ SECTIONS = [
         "blocks": [
             ("h3", "In progress now"),
             ("bullets", [
-                ("Finish replacing keys", "Working through the remaining keys after the hosting provider's breach."),
-                ("UK to US Stripe moves", "Finishing client moves once they've signed up on the new link."),
+                ("Moving clients off UK Stripe", "We're phasing out the UK Stripe account, so I'm moving its clients over to the US account. Each move is lined up with "
+                 "the client's next payment date so nobody is charged twice or loses any time they've paid for, and their history in ChartMogul is kept."),
                 ("US call coverage", "Covering the 2pm to 7pm US Eastern gap and setting Patrick's hours (George's call)."),
                 ("US phone number", "A US number in GoHighLevel for the sales team's US calls."),
             ]),
