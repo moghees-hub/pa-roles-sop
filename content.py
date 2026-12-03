@@ -92,6 +92,8 @@ SECTIONS = [
                 ("Coach and head coach support", "I'm the first point of contact for the coaches and head coaches all day, every day: client account queries, access problems, "
                  "chasing requests, and help with any of our systems."),
                 ("Requests inbox", "Work through Coach Hub submissions (plan changes, pauses, issues, holidays) and make sure each one reaches the right person and gets actioned."),
+                ("Pipeline check", "Check that every call outcome emoji on the #new-bookings cards has moved the lead to the right stage in the GoHighLevel pipeline, "
+                 "and fix any that are missing or out of sync, so the pipeline always matches what actually happened on the calls."),
                 ("Payments", "Watch failed payments, disputes and cancellations as they come in; set up payment links, plan changes, free months and moves between Stripe accounts."),
                 ("Fixes and changes", "Fix anything that breaks the same day. Platforms like Stripe, Slack, GoHighLevel and Fathom change how they work without warning, "
                  "and that silently breaks things if nobody is watching."),
@@ -256,7 +258,9 @@ SECTIONS = [
             ("bullets", [
                 ("Landing pages", "All landing pages: ad variants, booking pages, pricing pages and challenge pages, plus the versions embedded in the main site."),
                 ("GoHighLevel", "The whole account: calendars for every booking channel, workflows, intake fields, pipelines and regular clean-ups so the pipeline matches real sales."),
-                ("Call outcomes", "Salespeople mark outcomes with an emoji on the booking card and the pipeline moves by itself."),
+                ("Call outcomes", "I built the emoji system on the #new-bookings cards: salespeople react with one emoji (closed, thinking, lost, no-show, cancelled) "
+                 "and the lead moves to that stage in the GoHighLevel pipeline by itself, which also triggers the follow-up workflows. When a client pays, their card "
+                 "is ticked and closed automatically. I check it daily to make sure Slack and the pipeline stay in sync."),
                 ("Ad tracking", "Meta Conversions API via Stape and Google Tag Manager, and HYROS (set up from scratch), so we can see which ads and channels produce sales."),
                 ("Source tracking", "Making sure every booking and sale traces back to where it came from, including each coach's own bio link."),
                 ("Lead qualification", "Workflows that keep ineligible applicants off the sales calendar."),
