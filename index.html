@@ -77,11 +77,12 @@ dialog.pop::backdrop { background: rgba(11,11,11,.55); }
 .toc { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
 .toc h2 { font-size: 15px; margin-bottom: 4px; }
 .toc .hint { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
-.toc ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 4px 20px; }
-.toc a { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 4px 0; color: var(--fg); text-decoration: none; font-weight: 500; }
-.toc a span { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
-.toc a em { font-style: normal; color: var(--blue); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--blue) 40%, transparent); text-underline-offset: 3px; }
-.toc a:hover em { text-decoration-color: var(--blue); }
+.toc ol { margin: 0; padding: 0; list-style: none; columns: 3 220px; column-gap: 28px; }
+.toc li { break-inside: avoid; border-bottom: 1px solid var(--line); }
+.toc a { display: flex; align-items: center; gap: 12px; padding: 9px 0; color: var(--fg); text-decoration: none; font-weight: 500; font-size: 15px; }
+.toc a span { flex: 0 0 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; background: var(--green); }
+.toc a em { font-style: normal; }
+.toc a:hover em { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 
 ol.flow { margin: 0; padding: 0; list-style: none; counter-reset: s; display: flex; flex-direction: column; }
 ol.flow li { counter-increment: s; position: relative; padding: 0 0 18px 48px; }
@@ -124,7 +125,6 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
   .top { padding: 22px 16px 28px; } .top .logo { width: 64px; }
   h2 { font-size: 21px; }
   ul.list li { grid-template-columns: 1fr; gap: 2px; }
-  .toc a { grid-template-columns: 80px minmax(0, 1fr); }
   table, thead, tbody, tr, td { display: block; }
   thead { display: none; }
   tr { padding: 10px 14px; border-bottom: 1px solid var(--line); }
@@ -153,7 +153,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
 <main>
   <div class="cc"><p><b>Want to open the dashboards?</b> Every one is linked from the Command Center.</p><a class="btn" href="https://hub.physiqueacademy.com" target="_blank" rel="noopener">Open Command Center</a></div>
   <div class="stats"><button class="stat" type="button" data-pop="pop0"><span class="big">28</span><span class="lab">systems I built and run, online 24/7</span><span class="more">Show list</span></button><button class="stat" type="button" data-pop="pop1"><span class="big">3</span><span class="lab">Stripe accounts: UK, US and UAE</span><span class="more">Show list</span></button><button class="stat" type="button" data-pop="pop2"><span class="big">20+</span><span class="lab">platforms I manage, including accounts, access and costs</span><span class="more">Show list</span></button><button class="stat" type="button" data-pop="pop3"><span class="big">10+</span><span class="lab">automatic reports and alerts going out every day</span><span class="more">Show list</span></button></div>
-  <nav class="toc" aria-label="On this page"><h2>On this page</h2><p class="hint">Click a section to jump straight to it.</p><ol><li><a href="#overview"><span>Start here</span><em>Overview</em></a></li><li><a href="#chain"><span>Section 1</span><em>How it all connects</em></a></li><li><a href="#rhythm"><span>Section 2</span><em>What runs when</em></a></li><li><a href="#checks"><span>Section 3</span><em>What I do day to day</em></a></li><li><a href="#systems"><span>Section 4</span><em>The systems, one by one</em></a></li><li><a href="#platforms"><span>Section 5</span><em>Where everything runs</em></a></li><li><a href="#payments"><span>Section 6</span><em>Payments and billing (Stripe UK, US and UAE)</em></a></li><li><a href="#sales"><span>Section 7</span><em>Sales, marketing and advertising</em></a></li><li><a href="#email"><span>Section 8</span><em>Email</em></a></li><li><a href="#reporting"><span>Section 9</span><em>Reporting and analysis</em></a></li><li><a href="#website"><span>Section 10</span><em>Website, email accounts and IT</em></a></li><li><a href="#design"><span>Section 11</span><em>Graphic design</em></a></li><li><a href="#clothing"><span>Section 12</span><em>Clothing, merchandise and fulfilment</em></a></li><li><a href="#admin"><span>Section 13</span><em>Company admin</em></a></li><li><a href="#team"><span>Section 14</span><em>Team and communication</em></a></li><li><a href="#next"><span>Section 15</span><em>In progress and coming up</em></a></li></ol></nav>
+  <nav class="toc" aria-label="On this page"><h2>On this page</h2><p class="hint">Click a section to jump straight to it.</p><ol><li><a href="#overview"><span>0</span><em>Overview</em></a></li><li><a href="#chain"><span>1</span><em>How it all connects</em></a></li><li><a href="#rhythm"><span>2</span><em>What runs when</em></a></li><li><a href="#checks"><span>3</span><em>What I do day to day</em></a></li><li><a href="#systems"><span>4</span><em>The systems</em></a></li><li><a href="#platforms"><span>5</span><em>Platforms</em></a></li><li><a href="#payments"><span>6</span><em>Payments and billing</em></a></li><li><a href="#sales"><span>7</span><em>Sales and marketing</em></a></li><li><a href="#email"><span>8</span><em>Email</em></a></li><li><a href="#reporting"><span>9</span><em>Reporting and analysis</em></a></li><li><a href="#website"><span>10</span><em>Website and IT</em></a></li><li><a href="#design"><span>11</span><em>Graphic design</em></a></li><li><a href="#clothing"><span>12</span><em>Clothing and fulfilment</em></a></li><li><a href="#admin"><span>13</span><em>Company admin</em></a></li><li><a href="#team"><span>14</span><em>Team</em></a></li><li><a href="#next"><span>15</span><em>In progress and coming up</em></a></li></ol></nav>
   <section class="part" id="overview"><div class="eyebrow">Start here</div><h2>Overview</h2><p>I look after the technical and operational side of Physique Academy: the systems the business runs on, the payments set-up across our three Stripe accounts, the marketing and tracking stack, the website, design work and the clothing operation. On top of that I&#x27;m the day-to-day point of contact for the coaching team.</p>
 <p>This page is set out so you can read it at two levels. Sections 1 to 3 give the big picture: how everything connects, what runs when, and what I check. Section 4 is the reference part: one card per system saying what it does, who uses it, when it runs and what happens if it stops.</p>
 <h3>Hours and availability</h3>

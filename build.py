@@ -84,11 +84,12 @@ dialog.pop::backdrop { background: rgba(11,11,11,.55); }
 .toc { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
 .toc h2 { font-size: 15px; margin-bottom: 4px; }
 .toc .hint { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
-.toc ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 4px 20px; }
-.toc a { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 4px 0; color: var(--fg); text-decoration: none; font-weight: 500; }
-.toc a span { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
-.toc a em { font-style: normal; color: var(--blue); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--blue) 40%, transparent); text-underline-offset: 3px; }
-.toc a:hover em { text-decoration-color: var(--blue); }
+.toc ol { margin: 0; padding: 0; list-style: none; columns: 3 220px; column-gap: 28px; }
+.toc li { break-inside: avoid; border-bottom: 1px solid var(--line); }
+.toc a { display: flex; align-items: center; gap: 12px; padding: 9px 0; color: var(--fg); text-decoration: none; font-weight: 500; font-size: 15px; }
+.toc a span { flex: 0 0 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; background: var(--green); }
+.toc a em { font-style: normal; }
+.toc a:hover em { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 
 ol.flow { margin: 0; padding: 0; list-style: none; counter-reset: s; display: flex; flex-direction: column; }
 ol.flow li { counter-increment: s; position: relative; padding: 0 0 18px 48px; }
@@ -131,7 +132,6 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line)
   .top { padding: 22px 16px 28px; } .top .logo { width: 64px; }
   h2 { font-size: 21px; }
   ul.list li { grid-template-columns: 1fr; gap: 2px; }
-  .toc a { grid-template-columns: 80px minmax(0, 1fr); }
   table, thead, tbody, tr, td { display: block; }
   thead { display: none; }
   tr { padding: 10px 14px; border-bottom: 1px solid var(--line); }
@@ -235,8 +235,27 @@ def stat_items(src, html_out=False):
     return []
 
 
+TOC_SHORT = {
+    "systems": "The systems",
+    "platforms": "Platforms",
+    "payments": "Payments and billing",
+    "sales": "Sales and marketing",
+    "website": "Website and IT",
+    "clothing": "Clothing and fulfilment",
+    "team": "Team",
+    "next": "In progress and coming up",
+}
+
+
 def build_html():
-    toc = "".join(f'<li><a href="#{s["id"]}"><span>{e(s["eyebrow"])}</span><em>{e(s["title"].split(":")[0])}</em></a></li>' for s in C.SECTIONS)
+    def toc_num(sec):
+        n = sec["eyebrow"].replace("Section", "").strip()
+        return n if n.isdigit() else "0"
+
+    def toc_name(sec):
+        return TOC_SHORT.get(sec["id"], sec["title"].split(":")[0])
+
+    toc = "".join(f'<li><a href="#{s["id"]}"><span>{toc_num(s)}</span><em>{e(toc_name(s))}</em></a></li>' for s in C.SECTIONS)
     stats = "".join(
         f'<button class="stat" type="button" data-pop="pop{i}"><span class="big">{e(a)}</span><span class="lab">{e(t)}</span><span class="more">Show list</span></button>'
         for i, (a, t, src) in enumerate(C.STATS))
